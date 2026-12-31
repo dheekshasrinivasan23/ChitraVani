@@ -1,0 +1,14 @@
+# Secrets (API keys) - never commit these
+.env
+
+# Python virtual environment and cache
+venv/
+__pycache__/
+*.pyc
+
+# Local data created while running the app
+chitravani.db
+uploads/
+
+# Mac
+.DS_Store
