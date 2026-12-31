@@ -18,7 +18,7 @@ app = Flask(__name__)
 CORS(app)  # lets the frontend (a different address) call this backend
 
 UPLOAD_FOLDER = "uploads"
-ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "webp"}
+ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
 ALLOWED_LANGUAGES = {"en", "hi", "ta"}
 ALLOWED_MODES = {"summary", "in-depth", "question"}
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # max upload size: 10 MB
@@ -26,6 +26,15 @@ app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # max upload size: 10 MB
 UNVERIFIED_MESSAGE = (
     "This diagram has not been verified by a teacher yet, "
     "so no answer can be given."
+)
+
+AI_FAILED_DRAFT = (
+    "The AI could not describe this diagram. "
+    "The teacher needs to write the description."
+)
+AI_FAILED_WARNING = (
+    "The AI could not describe this diagram. "
+    "Please write the description yourself before approving."
 )
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)  # create uploads/ if missing
@@ -57,7 +66,7 @@ def upload_diagram():
     if not title:
         return jsonify({"error": "A title is required"}), 400
     if not allowed_file(image.filename):
-        return jsonify({"error": "Only png, jpg, jpeg, gif or webp images are allowed"}), 400
+        return jsonify({"error": "Only png, jpg, jpeg or webp images are allowed"}), 400
 
     # Save the image under a unique name so two files never collide
     extension = secure_filename(image.filename).rsplit(".", 1)[1].lower()
@@ -65,12 +74,23 @@ def upload_diagram():
     save_path = os.path.join(UPLOAD_FOLDER, saved_name)
     image.save(save_path)
 
-    # Ask the AI (stub for now) to describe the diagram.
+    # Ask the AI to describe the diagram.
     # The result is only a DRAFT: the diagram stays 'unverified' until a teacher approves it.
-    ai_description = ai.describe_diagram(save_path)
+    # If the AI fails (no key, no internet, busy), we still save the diagram so the
+    # teacher can write the description by hand and approve it.
+    warning = None
+    try:
+        ai_description = ai.describe_diagram(save_path)
+    except Exception:
+        app.logger.exception("describe_diagram failed")  # full error shows in the terminal
+        ai_description = AI_FAILED_DRAFT
+        warning = AI_FAILED_WARNING
 
     new_id = db.add_diagram(title, chapter, save_path, ai_description)
-    return jsonify(db.get_diagram(new_id)), 201
+    result = db.get_diagram(new_id)
+    if warning:
+        result["warning"] = warning
+    return jsonify(result), 201
 
 
 # ---------- GET /diagrams : list diagrams (optional ?status=...) ----------
@@ -138,6 +158,7 @@ def ask_about_diagram(diagram_id):
     try:
         result = ai.answer_question(diagram["final_description"], question, language, mode)
     except Exception:
+        app.logger.exception("answer_question failed")  # full error shows in the terminal
         return jsonify({"error": "The AI service failed. Please try again."}), 502
 
     return jsonify({
