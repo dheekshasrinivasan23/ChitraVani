@@ -42,11 +42,15 @@ Send as **multipart form data** (not JSON):
 
 | Field | Type | Required |
 |---|---|---|
-| `image` | file (png, jpg, jpeg, gif, webp, max 10 MB) | yes |
+| `image` | file (png, jpg, jpeg, webp, max 10 MB) | yes |
 | `title` | text | yes |
 | `chapter` | text | no |
 
 Success: `201` with the diagram object (`status: "unverified"`, `ai_description` filled in).
+
+If the AI fails, the upload **still succeeds** with `201`. The diagram is saved, `ai_description` holds a short "the AI could not describe this" note, and the response has an extra field `"warning"`. The UI should show the warning and let the teacher type the description by hand before approving.
+
+The AI call can take several seconds (up to about a minute if the AI service is busy), so show a loading message.
 
 Errors (`400`): no image, empty filename, missing title, wrong file type.
 
