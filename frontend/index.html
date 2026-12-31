@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- lang="en" tells screen readers which language to use -->
+<html lang="en">
+<head>
+  <!-- charset lets the browser show Hindi and Tamil text correctly later -->
+  <meta charset="UTF-8">
+  <!-- makes the page work on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChitraVani</title>
+</head>
+<body>
+  <!-- Lets keyboard users jump past the header straight to the content -->
+  <a href="#main">Skip to main content</a>
+
+    <!-- tabindex="-1" lets the skip link move keyboard focus here -->
+  <main id="main" tabindex="-1">
+    <!-- Only one h1 per page. Screen readers use headings to navigate. -->
+    <h1>ChitraVani</h1>
+    <p>
+      ChitraVani gives blind and low-vision students teacher-checked
+      descriptions of textbook diagrams. You can listen to them or ask
+      questions about them.
+    </p>
+
+    <h2>Who are you?</h2>
+    <!-- Links, not clickable divs: keyboard and screen readers handle them correctly -->
+    <ul>
+      <li><a href="teacher.html">I am a teacher</a></li>
+      <li><a href="student.html">I am a student</a></li>
+    </ul>
+  </main>
+</body>
+</html>
