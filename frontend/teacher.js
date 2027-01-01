@@ -3,7 +3,7 @@
 // (Sending the file to the server is added in Step 3b.)
 
 // Allowed image types and the size limit from the API contract
-const ALLOWED_EXTENSIONS = ["png", "jpg", "jpeg", "gif", "webp"];
+const ALLOWED_EXTENSIONS = ["png", "jpg", "jpeg", "webp"];
 const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
 
 // Find the elements we need once, at the start
@@ -39,7 +39,7 @@ function checkImage(file) {
   // Take the text after the last dot, in lowercase, e.g. "png"
   const ext = file.name.split(".").pop().toLowerCase();
   if (!ALLOWED_EXTENSIONS.includes(ext)) {
-    return "Use a PNG, JPG, JPEG, GIF or WEBP image.";
+        return "Use a PNG, JPG, JPEG or WEBP image.";
   }
   if (file.size > MAX_BYTES) {
     return "The image is too big. It must be 10 MB or smaller.";
