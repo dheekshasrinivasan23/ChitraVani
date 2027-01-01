@@ -91,6 +91,8 @@ Send **JSON**:
 
 `language` defaults to `en` and `mode` to `question` if left out.
 
+**`question` is required only when `mode` is `question`.** For `summary` and `in-depth` the question can be empty or left out (any text sent is ignored), and the AI covers the whole approved description.
+
 Success: `200`
 
 ```json
@@ -109,7 +111,7 @@ Errors:
 |---|---|---|
 | `403` | `{"error": "unverified", "message": "This diagram has not been verified by a teacher yet, so no answer can be given."}` | Diagram is not verified. Show the `message` to the student. |
 | `404` | `{"error": "Diagram not found"}` | Wrong id |
-| `400` | `{"error": "..."}` | Empty question, bad language or bad mode |
+| `400` | `{"error": "..."}` | Empty question (only in `question` mode), bad language or bad mode |
 | `502` | `{"error": "The AI service failed. Please try again."}` | AI call crashed |
 
 ---
