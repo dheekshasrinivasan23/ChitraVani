@@ -129,6 +129,7 @@ def verify_one_diagram(diagram_id):
 
 # ---------- POST /diagrams/<id>/ask : student asks a question ----------
 # Body (JSON): {"question": "...", "language": "en", "mode": "question"}
+# "question" is required only when mode is "question" (summary / in-depth need none).
 @app.route("/diagrams/<int:diagram_id>/ask", methods=["POST"])
 def ask_about_diagram(diagram_id):
     diagram = db.get_diagram(diagram_id)
@@ -147,12 +148,19 @@ def ask_about_diagram(diagram_id):
     language = data.get("language", "en")
     mode = data.get("mode", "question")
 
-    if not question:
-        return jsonify({"error": "question is required"}), 400
     if language not in ALLOWED_LANGUAGES:
         return jsonify({"error": "language must be one of: en, hi, ta"}), 400
     if mode not in ALLOWED_MODES:
         return jsonify({"error": "mode must be one of: summary, in-depth, question"}), 400
+
+    if mode == "question":
+        # Question mode needs a real question.
+        if not question:
+            return jsonify({"error": "question is required"}), 400
+    else:
+        # Summary and in-depth cover the whole description, so no question is needed.
+        # Any text sent is ignored: the AI gets an empty question.
+        question = ""
 
     # Only the TEACHER-APPROVED text is given to the AI, never the raw AI draft.
     try:
