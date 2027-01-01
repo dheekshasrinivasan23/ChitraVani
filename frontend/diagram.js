@@ -1,7 +1,7 @@
 // diagram.js
 // Shows one diagram and answers the student's question.
 // USE_MOCK = true returns fake answers. Step 4d replaces them with the real call.
-const USE_MOCK = true;
+const USE_MOCK = false;
 // Test-only: pauses for a while so you can see the loading state
 function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));

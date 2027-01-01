@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <title>Teacher - ChitraVani</title>
 </head>
 <body>
@@ -18,25 +19,19 @@
     <h1>Upload a diagram</h1>
     <p>Choose a diagram from your textbook, give it a title, and upload it. The AI will write a draft description for you to check.</p>
 
-    <!-- Form with no page reload. JavaScript handles the submit. -->
     <form id="upload-form" novalidate>
-
-      <!-- Image file field -->
       <div>
-        <label for="image">Diagram image (PNG, JPG, JPEG, GIF or WEBP, up to 10 MB)</label>
+        <label for="image">Diagram image (PNG, JPG, JPEG or WEBP, up to 10 MB)</label>
         <input type="file" id="image" name="image"
-               accept=".png,.jpg,.jpeg,.gif,.webp"
+               accept=".png,.jpg,.jpeg,.webp"
                aria-describedby="image-error">
-        <!-- Error text for the image. Empty until there is a problem. -->
         <p id="image-error" role="alert"></p>
       </div>
 
-      <!-- Preview of the chosen image. Hidden until a file is picked. -->
       <div>
         <img id="preview" alt="" hidden width="300">
       </div>
 
-      <!-- Title field (required) -->
       <div>
         <label for="title">Title (required)</label>
         <input type="text" id="title" name="title"
@@ -44,7 +39,6 @@
         <p id="title-error" role="alert"></p>
       </div>
 
-      <!-- Chapter field (optional) -->
       <div>
         <label for="chapter">Chapter (optional)</label>
         <input type="text" id="chapter" name="chapter">
@@ -53,12 +47,20 @@
       <button type="submit">Upload diagram</button>
     </form>
 
-    <!-- Status messages are read aloud by screen readers when they change -->
+    <!-- Upload status messages -->
     <p id="status" role="status" aria-live="polite"></p>
+
+    <!-- Diagram list: filled in by teacher-list.js -->
+    <section aria-labelledby="list-title">
+      <h2 id="list-title">Your diagrams</h2>
+      <p id="list-status" role="status" aria-live="polite">Loading diagrams…</p>
+      <ul id="diagram-list"></ul>
+    </section>
   </main>
 
-  <!-- config.js must load first, because teacher.js uses the API constant -->
+  <!-- config.js must load first, then the page scripts -->
   <script src="config.js"></script>
   <script src="teacher.js"></script>
+  <script src="teacher-list.js"></script>
 </body>
 </html>

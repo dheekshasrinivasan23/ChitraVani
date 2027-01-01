@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- lang tells screen readers which language to speak in -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Review diagram - ChitraVani</title>
+</head>
+<body>
+  <a href="#main">Skip to main content</a>
+
+  <nav aria-label="Main">
+    <a href="teacher.html">Back to teacher page</a>
+  </nav>
+
+  <!-- tabindex="-1" lets the skip link move focus here -->
+  <main id="main" tabindex="-1">
+    <!-- Shown while the diagram loads, or if something goes wrong -->
+    <p id="load-status" role="status" aria-live="polite">Loading diagram…</p>
+
+    <!-- Hidden until the diagram has loaded -->
+    <section id="review-area" hidden>
+      <h1 id="review-title"></h1>
+      <p>Status: <span id="review-status"></span></p>
+
+      <!-- The uploaded diagram image -->
+      <img id="diagram-image" alt="" width="400">
+
+      <form id="review-form" novalidate>
+        <div>
+          <label for="description">Description (check and edit before approving)</label>
+          <p id="description-help">
+            Students only get answers based on the text you approve.
+            If the box says the AI could not describe the diagram, delete that text and type your own description.
+          </p>
+          <textarea id="description" rows="10" cols="60"
+                    aria-describedby="description-help description-error"></textarea>
+          <p id="description-error" role="alert"></p>
+        </div>
+
+        <button type="button" id="approve-button">Approve description</button>
+      </form>
+
+      <!-- Approval messages -->
+      <p id="review-message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <!-- config.js must load first, because review.js uses the API constant -->
+  <script src="config.js"></script>
+  <script src="review.js"></script>
+</body>
+</html>

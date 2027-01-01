@@ -2,7 +2,7 @@
 // Shows verified diagrams grouped by chapter.
 // USE_MOCK = true shows fake data (works with no backend).
 // USE_MOCK = false calls the real backend.
-const USE_MOCK = true;
+const USE_MOCK = false;
 
 // Fake data in the same shape as the contract's diagram object
 const MOCK_DIAGRAMS = [
