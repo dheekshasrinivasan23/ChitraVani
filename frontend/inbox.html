@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- lang tells screen readers which language to speak in -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student questions - ChitraVani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main">Skip to main content</a>
+
+  <nav aria-label="Main">
+    <a href="teacher.html">Back to teacher page</a>
+  </nav>
+
+  <!-- tabindex="-1" lets the skip link move focus here -->
+  <main id="main" tabindex="-1">
+    <h1>Student questions</h1>
+    <p>Questions students sent to you because the AI could not answer them. Write a reply and send it.</p>
+
+    <!-- Loading and error messages are announced by screen readers -->
+    <p id="inbox-status" role="status" aria-live="polite">Loading questions…</p>
+
+    <!-- Filled in by inbox.js -->
+    <div id="question-list"></div>
+  </main>
+
+  <!-- config.js must load first, because inbox.js uses the API constant -->
+  <script src="config.js"></script>
+  <script src="inbox.js"></script>
+  <script src = "ally-control.js"></script>
+</body>
+</html>

@@ -1,130 +1,192 @@
 /* style.css
-   One stylesheet for every page in ChitraVani.
+   ChitraVani — Editorial Accessibility Design System
+   Preserves all existing HTML IDs, JS hooks, [hidden], and aria-disabled behavior. */
 
-   Palette: charcoal, off-white, muted grey and a coral accent.
-   Headings: Archivo (bold, editorial). Body text: Inter (easy to read).
-   All colours are stored as variables below, so they are easy to change.
-   Do not rename the IDs used in the HTML: the JavaScript depends on them. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 
+/* ---------- 1. Design Tokens ---------- */
+:root,
+[data-theme="obsidian"] {
+  --bg: #0e0f0e;
+  --bg-deep: #070807;
+  --surface: #161816;
+  --surface-raised: #1e201d;
+  --text: #f5f2eb;
+  --muted: #b5b0a4;          /* > 8:1 on --bg */
+  --accent: #ff6b42;         /* Signal Vermilion (> 6.5:1 on --bg) */
+  --accent-soft: rgba(255, 107, 66, 0.14);
+  --cobalt: #6fb3d2;         /* Blueprint Cobalt (Verified states) */
+  --button-bg: #ff6b42;
+  --button-text: #0e0f0e;
+  --border: #2e302b;
+  --border-strong: #f5f2eb;
+  --input-bg: #090a09;
+  --error: #ffb4a2;
+  --focus: #ff6b42;
+  --radius: 2px;
+  --max: 1140px;
 
-/* ---------- 1. Colour and font tokens ---------- */
-:root {
-  --bg: #141414;            /* charcoal page background */
-  --surface: #1e1e1e;       /* cards and panels */
-  --surface-raised: #262626;/* hover and selected states */
-  --text: #ededed;          /* off-white main text (about 15:1 on charcoal) */
-  --muted: #9a9a9a;         /* secondary text (about 6:1 on charcoal) */
-  --accent: #f09a9a;        /* coral accent for headings and links */
-  --button-bg: #f09a9a;     /* coral buttons */
-  --button-text: #141414;   /* dark text on coral buttons */
-  --border: #4a4a4a;        /* borders and dividers */
-  --input-bg: #0f0f0f;      /* form fields */
-  --error: #ffb4b4;         /* error text */
-  --success: #b8f0c4;       /* success text */
-  --focus: #ffffff;         /* focus ring */
-
-  --font-display: "Archivo", "Arial Black", Arial, sans-serif;
-  --font-body: "Inter", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", Arial, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }
 
+[data-theme="paper"] {
+  --bg: #f7f4ed;
+  --bg-deep: #ece7dc;
+  --surface: #ece7dc;
+  --surface-raised: #ffffff;
+  --text: #111210;
+  --muted: #4a4840;          /* > 8:1 on --bg */
+  --accent: #b83b18;         /* > 5.2:1 on --bg */
+  --accent-soft: rgba(184, 59, 24, 0.1);
+  --cobalt: #1b4965;         /* > 8.7:1 on --bg */
+  --button-bg: #b83b18;
+  --button-text: #ffffff;
+  --border: #cfc8b8;
+  --border-strong: #111210;
+  --input-bg: #ffffff;
+  --error: #9e1c1c;
+  --focus: #b83b18;
+}
 
-/* ---------- 2. Base page ---------- */
-/* 18px base text helps readers. Students can also zoom the page. */
+[data-theme="contrast"] {
+  --bg: #000000;
+  --bg-deep: #000000;
+  --surface: #111111;
+  --surface-raised: #171717;
+  --text: #ffea00;
+  --muted: #ffffff;
+  --accent: #00e5ff;
+  --accent-soft: rgba(0, 229, 255, 0.18);
+  --cobalt: #ffffff;
+  --button-bg: #00e5ff;
+  --button-text: #000000;
+  --border: #ffea00;
+  --border-strong: #ffea00;
+  --input-bg: #000000;
+  --error: #ff8a80;
+  --focus: #ffffff;
+}
+
+/* Guarantee HTML [hidden] always hides elements even if display is styled */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   font-size: 18px;
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
+
+html.text-large { font-size: 21px; }
+html.text-xlarge { font-size: 24px; }
 
 body {
   margin: 0;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Main content: one centred column, never too wide to read comfortably */
 main {
-  max-width: 1000px;
+  flex: 1;
+  width: 100%;
+  max-width: var(--max);
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 4rem;
+  padding: 3.5rem 2rem 5rem;
 }
 
 main:focus {
-  outline: none;            /* the skip link moves focus here; no ring around the whole page */
+  outline: none;
 }
-
 
 /* ---------- 3. Typography ---------- */
 h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 6vw, 4rem);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.025em;
   margin: 0 0 1.25rem;
-  color: var(--text);
+  max-width: 18ch;
 }
 
 h2 {
   font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 800;
-  line-height: 1.2;
-  margin: 2.5rem 0 1rem;
-  color: var(--text);
-}
-
-/* Short uppercase label above a section, used sparingly */
-main > h2 {
-  font-size: 0.85rem;
-  font-family: var(--font-body);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--accent);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 3rem 0 1rem;
 }
 
 h3 {
   font-family: var(--font-display);
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 600;
   margin: 0 0 0.5rem;
 }
 
 p {
   margin: 0 0 1rem;
   color: var(--muted);
-  max-width: 68ch;          /* keeps lines a comfortable length */
+  max-width: 66ch;
 }
 
-/* Lead paragraph under the main heading */
+/* Opening lead paragraph */
 main > p:first-of-type {
-  font-size: 1.2rem;
+  font-size: clamp(1.08rem, 2vw, 1.3rem);
   color: var(--text);
+  max-width: 54ch;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Parenthetical editorial eyebrow (matches designwithblack.com) */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
 }
 
 code {
-  font-size: 0.95em;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
   background: var(--surface-raised);
-  padding: 0.1rem 0.35rem;
-  border-radius: 4px;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--border);
 }
 
-
-/* ---------- 4. Links ---------- */
+/* ---------- 4. Links & Skip Link ---------- */
 a {
   color: var(--accent);
   text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
 }
 
 a:hover {
   color: var(--text);
 }
 
-
-/* ---------- 5. Skip link: hidden until a keyboard user focuses it ---------- */
 a[href="#main"] {
   position: absolute;
   left: -9999px;
@@ -134,82 +196,135 @@ a[href="#main"] {
 a[href="#main"]:focus {
   left: 1rem;
   top: 1rem;
-  z-index: 10;
-  padding: 0.75rem 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
   background: var(--button-bg);
   color: var(--button-text);
-  border-radius: 6px;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   text-decoration: none;
 }
 
-
-/* ---------- 6. Top navigation bar ---------- */
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  align-items: center;
-  padding: 1.1rem 1.25rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
-}
-
-nav a {
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
-  color: var(--text);
-  text-decoration: none;
-  padding: 0.4rem 0;
-  border-bottom: 2px solid transparent;
-}
-
-nav a:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-}
-
-
-/* ---------- 7. Focus ring: always visible for keyboard users ---------- */
+/* ---------- 5. Focus ---------- */
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
-  border-radius: 3px;
 }
 
+/* ---------- 6. Top Navigation Bar ---------- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 2rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
 
-/* ---------- 8. Buttons ---------- */
-button {
-  min-height: 48px;
-  min-width: 48px;
-  padding: 0.75rem 1.6rem;
-  font: inherit;
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--button-text);
-  background: var(--button-bg);
-  border: 2px solid var(--button-bg);
-  border-radius: 999px;     /* pill shape, easy to see and tap */
-  cursor: pointer;
-  margin-top: 0.5rem;
-  transition: background-color 0.2s, border-color 0.2s;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.02em;
 }
 
-button:hover:not(:disabled) {
+.nav-brand span {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+nav a:not(.nav-brand) {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+nav a:not(.nav-brand):hover {
   background: var(--text);
+  color: var(--bg);
   border-color: var(--text);
 }
 
-button:disabled {
-  opacity: 0.55;            /* dimmed, but the words still show */
-  cursor: not-allowed;
+/* ---------- 7. Buttons ---------- */
+button {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--button-text);
+  background: var(--button-bg);
+  border: 1px solid var(--button-bg);
+  border-radius: var(--radius);
+  cursor: pointer;
+  margin: 0.4rem 0.5rem 0.4rem 0;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s, transform 0.15s;
 }
 
+button:hover:not([aria-disabled="true"]):not(:disabled) {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+  transform: translateY(-1px);
+}
 
-/* ---------- 9. Forms ---------- */
+/* Secondary & Voice buttons */
+#pause-button,
+#stop-button,
+#mic-button,
+#check-reply-button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+#mic-button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--button-text);
+  border-color: var(--accent);
+}
+
+/* Unavailable buttons: stays in Tab order, readable contrast */
+button[aria-disabled="true"],
+button:disabled {
+  background: var(--surface-raised) !important;
+  border-color: var(--border) !important;
+  color: var(--muted) !important;
+  cursor: not-allowed;
+  transform: none !important;
+  opacity: 0.65;
+}
+
+/* ---------- 8. Forms & Segmented Mode Controls ---------- */
 form {
-  margin-top: 1.5rem;
+  margin-top: 2rem;
 }
 
 form > div,
@@ -219,70 +334,106 @@ form > div,
 
 label {
   display: block;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   color: var(--text);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.5rem;
 }
 
 input[type="text"],
 input[type="file"],
 select,
 textarea {
-  font: inherit;
+  font-family: var(--font-body);
+  font-size: 1rem;
   width: 100%;
-  max-width: 100%;
-  padding: 0.75rem 0.9rem;
+  padding: 0.85rem 1rem;
   color: var(--text);
   background: var(--input-bg);
-  border: 2px solid var(--border);
-  border-radius: 8px;
-  margin-bottom: 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  margin-bottom: 0.35rem;
 }
 
 input[type="text"]:focus,
 select:focus,
 textarea:focus {
   border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 input[type="file"] {
-  padding: 0.6rem;
+  border-style: dashed;
+  padding: 1.15rem;
   color: var(--muted);
+  background: var(--bg);
 }
 
 textarea {
-  min-height: 14rem;        /* room to read and edit a long description */
+  min-height: 11rem;
   line-height: 1.7;
   resize: vertical;
 }
 
+/* Mode radio group on diagram.html -> Architectural Segmented Selector */
 fieldset {
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1rem 1.25rem;
+  padding: 1.25rem;
   margin: 0 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
 }
 
 legend {
-  font-weight: 700;
-  padding: 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  padding: 0 0.5rem;
+  color: var(--accent);
+}
+
+fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+fieldset label:has(input[type="radio"]:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
   color: var(--text);
 }
 
-input[type="radio"],
-input[type="checkbox"] {
-  width: 1.3rem;
-  height: 1.3rem;
+input[type="radio"] {
+  width: 1.1rem;
+  height: 1.1rem;
   accent-color: var(--accent);
+  margin: 0;
 }
 
-/* Error text is linked to its field and has a word in front of it */
+/* Validation errors */
 #image-error,
 #title-error,
-#description-error {
-  margin: 0.25rem 0 0;
+#description-error,
+[role="alert"] {
+  margin: 0.35rem 0 0;
   color: var(--error);
-  font-weight: 700;
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 #image-error:not(:empty)::before,
@@ -291,56 +442,31 @@ input[type="checkbox"] {
   content: "Error: ";
 }
 
-
-/* ---------- 10. Cards and panels ---------- */
-/* Sections and forms read as panels, without heavy shadows */
+/* ---------- 9. Panels & Sections ---------- */
 main section,
 main form {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.5rem;
-  margin-top: 1.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-top: 2rem;
 }
 
-/* Form panels do not double up when the form sits inside a section */
 main section form {
   background: none;
   border: 0;
   padding: 0;
-  margin-top: 0;
+  margin-top: 1rem;
 }
 
-
-/* ---------- 11. Status messages (announced by screen readers) ---------- */
-#status,
-#list-status,
-#load-status,
-#review-message {
-  margin: 1.25rem 0;
-  padding: 0.9rem 1.1rem;
-  border-radius: 8px;
-  background: var(--surface);
-  border-left: 4px solid var(--accent);
-  color: var(--text);
-}
-
-#status:empty,
-#list-status:empty,
-#load-status:empty,
-#review-message:empty {
-  display: none;
-}
-
-
-/* ---------- 12. Landing page: two large entry rows ---------- */
+/* ---------- 10. Landing Page (index.html) ---------- */
 main > ul {
   list-style: none;
   padding: 0;
-  margin: 2rem 0 0;
+  margin: 1.5rem 0 0;
   display: grid;
-  gap: 1rem;
-  max-width: 640px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
 }
 
 main > ul li {
@@ -351,100 +477,302 @@ main > ul a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem 1.75rem;
+  min-height: 112px;
+  padding: 1.75rem 2rem;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  border: 1px solid var(--border-strong);
   color: var(--text);
   font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 800;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 600;
   text-decoration: none;
-  transition: border-color 0.2s, background-color 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
 }
 
 main > ul a::after {
   content: "→";
+  font-family: var(--font-mono);
   color: var(--accent);
-  font-size: 1.8rem;
+  font-size: 1.5rem;
+  transition: transform 0.2s;
 }
 
 main > ul a:hover {
-  border-color: var(--accent);
   background: var(--surface-raised);
-  color: var(--text);
+  border-color: var(--accent);
+  transform: translateY(-2px);
 }
 
+main > ul a:hover::after {
+  transform: translateX(6px);
+}
 
-/* ---------- 13. Teacher dashboard: list of diagrams ---------- */
-#diagram-list {
+/* Editorial Creed list (optional block on index.html) */
+.creed-list {
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 1.5rem 0 0;
+  border-top: 1px solid var(--border);
 }
 
-#diagram-list li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  align-items: baseline;
-  padding: 1rem 0;
+.creed-list li {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 0.75rem 1.5rem;
+  padding: 1.35rem 0;
   border-bottom: 1px solid var(--border);
 }
 
-#diagram-list li:last-child {
+.creed-num {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ---------- 11. Status & Answer Readouts ---------- */
+#status,
+#list-status,
+#load-status,
+#review-message,
+#inbox-status,
+#forward-status,
+#mic-status,
+#speech-status {
+  margin: 1.25rem 0;
+  padding: 0.85rem 1.15rem;
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text);
+  max-width: none;
+}
+
+#status:empty #diagram-chapter:empty {
+  display: none;
+}
+#list-status:empty,
+#load-status:empty,
+#review-message:empty,
+#inbox-status:empty,
+#forward-status:empty,
+#mic-status:empty,
+#speech-status:empty {
+  display: none;
+}
+
+#answer {
+  margin: 1rem 0 1.5rem;
+  padding: 1.75rem 2rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+  font-size: 1.15rem;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  color: var(--text);
+}
+
+#answer:empty {
+  display: none;
+}
+
+/* ---------- 12. Teacher List & Student Chapter Catalog ---------- */
+/* Teacher UL list */
+ul#diagram-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  border-top: 1px solid var(--border);
+}
+
+ul#diagram-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+ul#diagram-list a {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--text);
+}
+
+ul#diagram-list li span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--cobalt);
+  color: var(--cobalt);
+}
+
+/* Student DIV grouped by chapter */
+div#diagram-list h2 {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  margin: 2.5rem 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+div#diagram-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+div#diagram-list li {
+  border-bottom: 1px solid var(--border);
+}
+
+div#diagram-list li:last-child {
   border-bottom: 0;
 }
 
-#diagram-list a {
-  font-weight: 700;
-  font-size: 1.1rem;
+div#diagram-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color 0.15s, padding-left 0.15s;
 }
 
+div#diagram-list a::after {
+  content: "Open →";
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
 
-/* ---------- 14. Images and answers ---------- */
-/* Diagrams are usually on white, so they get a white backdrop */
+div#diagram-list a:hover {
+  background: var(--surface-raised);
+  padding-left: 1.85rem;
+}
+
+/* ---------- 13. Review Page Split Layout (review.html) ---------- */
+@media (min-width: 860px) {
+  #review-area:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(360px, 1.35fr);
+    gap: 1.5rem 2.25rem;
+    align-items: start;
+  }
+
+  #review-area > h1,
+  #review-area > p,
+  #review-area > #review-message {
+    grid-column: 1 / -1;
+  }
+}
+
+#review-status {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--cobalt);
+  color: var(--cobalt);
+}
+
+/* ---------- 14. Teacher Inbox (inbox.html) ---------- */
+.question-item {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.question-item h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.45rem;
+}
+
+/* ---------- 15. Diagram Images ---------- */
 img {
   max-width: 100%;
   height: auto;
   background: #ffffff;
+  border: 1px solid var(--border-strong);
+  padding: 0.5rem;
+  display: block;
+}
+
+/* ---------- 16. Accessibility Controls Bar (Optional Widget) ---------- */
+.a11y-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.a11y-bar button {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0.35rem 0.7rem;
+  margin: 0;
+  font-size: 0.7rem;
+  background: transparent;
+  color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 8px;
 }
 
-/* Answer text: larger, with room between lines, and keeps the AI's line breaks */
-#answer {
-  font-size: 1.2rem;
-  line-height: 1.8;
-  white-space: pre-wrap;
+.a11y-bar button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
 }
 
-
-/* ---------- 15. Small phones ---------- */
-@media (max-width: 600px) {
-  html {
-    font-size: 17px;
-  }
-
-  main {
-    padding: 1.75rem 1rem 3rem;
-  }
-
-  main > ul a {
-    font-size: 1.3rem;
-    padding: 1.25rem;
-  }
-
-  nav {
-    padding: 1rem;
-  }
+/* ---------- 17. Footer ---------- */
+footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-deep);
+  padding: 2rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
+/* ---------- 18. Mobile & Reduced Motion ---------- */
+@media (max-width: 640px) {
+  html { font-size: 17px; }
+  main { padding: 2rem 1.2rem 3.5rem; }
+  nav { padding: 0.9rem 1.2rem; }
+  main section, main form { padding: 1.35rem; }
+}
 
-/* ---------- 16. Reduced motion: no transitions for users who prefer less ---------- */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *, *::before, *::after {
     transition: none !important;
     animation: none !important;
+    scroll-behavior: auto !important;
+  }
+  main > ul a:hover,
+  main > ul a:hover::after,
+  button:hover {
+    transform: none !important;
   }
 }

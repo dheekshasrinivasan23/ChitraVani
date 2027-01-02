@@ -4,18 +4,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <title>Review diagram - ChitraVani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a href="#main">Skip to main content</a>
 
   <nav aria-label="Main">
-    <a href="teacher.html">Back to teacher page</a>
+    <a href="index.html" class="nav-brand">Chitra<span>Vani</span></a>
+    <div class="nav-links">
+      <a href="teacher.html">← Back to teacher page</a>
+      <a href="inbox.html">Student Inbox</a>
+    </div>
   </nav>
 
   <!-- tabindex="-1" lets the skip link move focus here -->
   <main id="main" tabindex="-1">
+    <span class="eyebrow">( 01 / Editorial Review &amp; Approval )</span>
+
     <!-- Shown while the diagram loads, or if something goes wrong -->
     <p id="load-status" role="status" aria-live="polite">Loading diagram…</p>
 
@@ -47,8 +56,13 @@
     </section>
   </main>
 
+  <footer>
+    ChitraVani · Description Verification
+  </footer>
+
   <!-- config.js must load first, because review.js uses the API constant -->
   <script src="config.js"></script>
   <script src="review.js"></script>
+  <script src="a11y-controls.js"></script>
 </body>
 </html>
