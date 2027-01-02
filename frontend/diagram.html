@@ -4,25 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <title>Diagram - ChitraVani</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a href="#main">Skip to main content</a>
 
   <nav aria-label="Main">
-    <a href="index.html" class="nav-brand">Chitra<span>Vani</span></a>
-    <div class="nav-links">
-      <a href="student.html">← All diagrams</a>
-    </div>
+    <a href="student.html">All diagrams</a>
   </nav>
 
   <!-- tabindex="-1" lets the skip link move focus here -->
   <main id="main" tabindex="-1">
-    <span class="eyebrow">( 03 / Accessible Diagram Reader )</span>
     <!-- Filled in by diagram.js -->
     <h1 id="diagram-title">Loading…</h1>
     <p id="diagram-chapter"></p>
@@ -43,14 +36,6 @@
           <option value="hi">Hindi</option>
           <option value="ta">Tamil</option>
         </select>
-
-        <!-- Microphone: a real, labelled button that screen readers announce -->
-        <p>
-          <button type="button" id="mic-button" aria-pressed="false">
-            Speak your question
-          </button>
-        </p>
-        <p id="mic-status" role="status" aria-live="polite"></p>
       </div>
 
       <!-- Only shown when the Question mode is chosen. diagram.js turns it on and off. -->
@@ -68,34 +53,10 @@
     <h2>Answer</h2>
     <!-- The answer is announced when it appears -->
     <div id="answer" aria-live="polite"></div>
-
-    <!-- Voice output: these buttons only work on the answer shown above -->
-    <p>
-      <button type="button" id="speak-button">Read aloud</button>
-      <button type="button" id="pause-button">Pause</button>
-      <button type="button" id="stop-button">Stop</button>
-    </p>
-    <p id="speech-status" role="status" aria-live="polite"></p>
-
-    <!-- Shown only when the AI could not answer from the verified description -->
-    <section id="forward-area" aria-labelledby="forward-title" hidden>
-      <h2 id="forward-title">Ask the teacher</h2>
-      <p>The AI could not answer this from the verified description. You can send your question to your teacher.</p>
-      <button type="button" id="forward-button">Send to my teacher</button>
-      <button type="button" id="check-reply-button" hidden>Check for teacher's reply</button>
-      <p id="forward-status" role="status" aria-live="polite"></p>
-    </section>
   </main>
-
-  <footer>
-    ChitraVani · Voice-First Diagram Reader
-  </footer>
 
   <!-- config.js first, because diagram.js uses the API constant -->
   <script src="config.js"></script>
   <script src="diagram.js"></script>
-  <script src="voice-input.js"></script>
-  <script src="voice-output.js"></script>
-  <script src="a11y-controls.js"></script>
 </body>
 </html>
