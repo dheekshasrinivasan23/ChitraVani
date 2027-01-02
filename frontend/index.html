@@ -2,32 +2,74 @@
 <!-- lang="en" tells screen readers which language to use -->
 <html lang="en">
 <head>
-  <!-- charset lets the browser show Hindi and Tamil text correctly later -->
   <meta charset="UTF-8">
-  <!-- makes the page work on phones -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ChitraVani</title>
+  <title>ChitraVani — Accessible Textbook Diagrams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Lets keyboard users jump past the header straight to the content -->
   <a href="#main">Skip to main content</a>
 
-    <!-- tabindex="-1" lets the skip link move keyboard focus here -->
+  <nav aria-label="Main">
+    <a href="index.html" class="nav-brand">Chitra<span>Vani</span></a>
+    <div class="nav-links">
+      <a href="teacher.html">01 Teacher</a>
+      <a href="student.html">02 Student</a>
+    </div>
+  </nav>
+
   <main id="main" tabindex="-1">
-    <!-- Only one h1 per page. Screen readers use headings to navigate. -->
-    <h1>ChitraVani</h1>
+    <span class="eyebrow">( 00 / Accessible Textbook Vision )</span>
+    <h1>Every textbook diagram deserves a voice.</h1>
     <p>
       ChitraVani gives blind and low-vision students teacher-checked
       descriptions of textbook diagrams. You can listen to them or ask
-      questions about them.
+      questions about them in English, Hindi, and Tamil.
     </p>
 
     <h2>Who are you?</h2>
     <!-- Links, not clickable divs: keyboard and screen readers handle them correctly -->
     <ul>
-      <li><a href="teacher.html">I am a teacher</a></li>
-      <li><a href="student.html">I am a student</a></li>
+      <li><a href="teacher.html">01 / I am a teacher</a></li>
+      <li><a href="student.html">02 / I am a student</a></li>
     </ul>
+
+    <section aria-labelledby="how-title">
+      <span class="eyebrow">( 01 — How ChitraVani Works )</span>
+      <h2 id="how-title">AI speed, verified by educators.</h2>
+      <ol class="creed-list">
+        <li>
+          <span class="creed-num">01.</span>
+          <div>
+            <h3>Upload &amp; Draft</h3>
+            <p>Teachers upload a textbook figure and receive an immediate AI-assisted description draft.</p>
+          </div>
+        </li>
+        <li>
+          <span class="creed-num">02.</span>
+          <div>
+            <h3>Teacher Verification</h3>
+            <p>Educators review, edit, and approve every word before students can access it.</p>
+          </div>
+        </li>
+        <li>
+          <span class="creed-num">03.</span>
+          <div>
+            <h3>Voice-First Mastery</h3>
+            <p>Students explore Summary, In-depth, and Q&amp;A modes using speech input and read-aloud controls.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
   </main>
+
+  <footer>
+    ChitraVani · Teacher-Verified Diagram Accessibility
+  </footer>
+
+  <script src="a11y-controls.js"></script>
 </body>
 </html>

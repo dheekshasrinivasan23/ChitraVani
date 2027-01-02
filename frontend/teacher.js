@@ -1,12 +1,9 @@
 // teacher.js
-// Handles the upload form on teacher.html: preview and validation.
-// (Sending the file to the server is added in Step 3b.)
+// Handles the upload form on teacher.html: preview, validation, and sending to POST /diagrams.
 
-// Allowed image types and the size limit from the API contract
 const ALLOWED_EXTENSIONS = ["png", "jpg", "jpeg", "webp"];
 const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
 
-// Find the elements we need once, at the start
 const form = document.getElementById("upload-form");
 const imageInput = document.getElementById("image");
 const preview = document.getElementById("preview");
@@ -15,31 +12,26 @@ const imageError = document.getElementById("image-error");
 const titleError = document.getElementById("title-error");
 const status = document.getElementById("status");
 
-// Show the chosen image as a preview
 imageInput.addEventListener("change", () => {
   const file = imageInput.files[0];
 
-  // No file chosen (for example, the user cancelled): hide the preview
   if (!file) {
     preview.hidden = true;
     preview.src = "";
     return;
   }
 
-  // Show the picture. createObjectURL makes a temporary address for the file.
   preview.src = URL.createObjectURL(file);
   preview.alt = "Preview of " + file.name;
   preview.hidden = false;
 });
 
-// Returns an error message for the file, or "" if it is fine
 function checkImage(file) {
   if (!file) return "Please choose an image.";
 
-  // Take the text after the last dot, in lowercase, e.g. "png"
   const ext = file.name.split(".").pop().toLowerCase();
   if (!ALLOWED_EXTENSIONS.includes(ext)) {
-        return "Use a PNG, JPG, JPEG or WEBP image.";
+    return "Use a PNG, JPG, JPEG, or WEBP image.";
   }
   if (file.size > MAX_BYTES) {
     return "The image is too big. It must be 10 MB or smaller.";
@@ -47,12 +39,9 @@ function checkImage(file) {
   return "";
 }
 
-// Runs when the teacher presses the Upload button
-form.addEventListener("submit", (event) => {
-  // Stop the browser from reloading the page
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  // Clear old messages
   status.textContent = "";
   imageError.textContent = "";
   titleError.textContent = "";
@@ -62,7 +51,6 @@ form.addEventListener("submit", (event) => {
   const file = imageInput.files[0];
   const title = titleInput.value.trim();
 
-  // Check every field, so the teacher sees all problems at once
   const imageProblem = checkImage(file);
   const titleProblem = title ? "" : "Please enter a title.";
 
@@ -75,7 +63,6 @@ form.addEventListener("submit", (event) => {
     titleInput.setAttribute("aria-invalid", "true");
   }
 
-  // Stop here if anything is wrong. Move focus to the first problem.
   if (imageProblem) {
     imageInput.focus();
     return;
@@ -85,6 +72,59 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  // Everything is valid. Sending to the server is added in Step 3b.
-  status.textContent = "The image and title look good. Upload to the server comes in the next step.";
+  const chapter = document.getElementById("chapter").value.trim();
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  status.textContent = "Uploading, please wait. The AI is describing the diagram. This can take about a minute.";
+  submitButton.disabled = true;
+  submitButton.textContent = "Uploading…";
+
+  try {
+    const diagram = await uploadDiagram(file, title, chapter);
+    if (diagram.warning) {
+      status.textContent = `"${diagram.title}" was saved, but the AI could not describe it. ${diagram.warning} Please type the description by hand on the review screen.`;
+    } else {
+      status.textContent = `"${diagram.title}" uploaded. The AI draft is ready for review.`;
+    }
+    form.reset();
+    preview.hidden = true;
+    preview.src = "";
+  } catch (error) {
+    status.textContent = "Upload failed: " + error.message;
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Upload diagram";
+  }
 });
+
+async function uploadDiagram(file, title, chapter) {
+  const data = new FormData();
+  data.append("image", file);
+  data.append("title", title);
+  if (chapter) data.append("chapter", chapter);
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 90000);
+
+  let response;
+  try {
+    response = await fetch(API + "/diagrams", {
+      method: "POST",
+      body: data,
+      signal: controller.signal,
+    });
+  } catch (error) {
+    if (error.name === "AbortError") {
+      throw new Error("The upload is taking too long. Please try again.");
+    }
+    throw new Error("Cannot reach the server. Check that the backend is running.");
+  } finally {
+    clearTimeout(timer);
+  }
+
+  const result = await response.json();
+  if (!response.ok) {
+    throw new Error(result.error || "Upload failed. Please try again.");
+  }
+  return result;
+}
